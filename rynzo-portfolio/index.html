@@ -247,10 +247,30 @@ html.lock .cur{display:none}
 [data-theme="light"] .pv-ov p{color:#3a4456}
 @media (max-width:800px){.pv-body{grid-template-columns:1fr;gap:40px;padding:44px 0}}
 @media (max-width:420px){.pv-meta{grid-template-columns:1fr}}
+.now{display:flex;align-items:baseline;gap:10px;margin-top:26px;font:500 .95rem var(--b);color:var(--grey);animation:up .9s .5s cubic-bezier(.2,.8,.2,1) both}
+.now b{font-weight:500;color:var(--blue)}
+.caret{width:2px;height:1em;align-self:center;background:var(--blue);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:2px;z-index:65;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#2f7bff,#7cc8ff);pointer-events:none}
+header{padding:12px 0 0;background:transparent;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+[data-theme="light"] header{background:transparent}
+.nav{pointer-events:auto;width:min(960px,100% - 32px);height:auto;margin:0 auto;padding:8px 8px 8px 26px;gap:20px;border:1px solid var(--line);border-radius:999px;background:rgba(10,14,26,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 10px 40px -16px rgba(0,0,0,.6);transition:background .4s,box-shadow .4s,border-color .4s}
+header.sc .nav{background:rgba(8,12,24,.84);border-color:rgba(47,123,255,.3);box-shadow:0 14px 50px -18px rgba(47,123,255,.4)}
+[data-theme="light"] .nav{background:rgba(255,255,255,.7)}
+[data-theme="light"] header.sc .nav{background:rgba(255,255,255,.9)}
+.logo{font-size:1.1rem;letter-spacing:.12em;background:linear-gradient(95deg,#2f7bff,#7cc8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav nav{display:flex;justify-content:center}
+.nav ul{gap:4px;margin:0}
+.nav ul a{display:block;padding:8px 16px;border-radius:999px;font-size:.9rem;transition:background .3s,color .3s}
+.nav ul a:hover{background:var(--panel);color:var(--text)}
+.nav ul a.on{background:rgba(47,123,255,.16);color:var(--text)}
+.avail{padding:9px 16px;background:rgba(47,123,255,.12);border-color:rgba(47,123,255,.28);font-size:.82rem}
+@media (max-width:760px){.nav{width:calc(100% - 24px);padding:6px 6px 6px 18px;gap:10px}.nav nav{justify-content:flex-start}.nav ul a{padding:7px 11px;font-size:.85rem}.logo{font-size:1rem}}
 </style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
+<div class="prog" aria-hidden="true"></div>
 <header>
 <div class="wrap nav">
 <a class="logo" href="#home" aria-label="RYNZO home">RYNZO</a>
@@ -269,6 +289,7 @@ html.lock .cur{display:none}
 <h1><span><i>Creating.</i></span><span><i>Exploring.</i></span><span><i><em>Becoming.</em></i></span></h1>
 <p class="intro">I’m Rezowan Hamim, known as RYNZO. A creative mind fascinated by AI, emerging technologies, and digital innovation. I explore new ideas, experiment with creative tools, and turn imagination into reality.</p>
 <p class="sub">Not limited to one discipline. Always curious, always creating.</p>
+<p class="now"><span>Currently exploring</span><b id="nowTxt">AI agents</b><i class="caret"></i></p>
 <div class="cta"><a class="btn pri" href="#projects">Explore My Universe ↗</a><a class="btn" href="#identity">Get to Know Me</a></div>
 </div>
 <div class="vis">
@@ -293,8 +314,8 @@ html.lock .cur{display:none}
 <section id="skills"><div class="wrap">
 <h2 class="r">My <em>AI Toolkits</em></h2>
 <div class="cards">
-<article class="card r"><h3>Grok</h3><p>AI assistant for exploration and real-time insights.</p></article>
 <article class="card r"><h3>Claude</h3><p>AI-powered writing, coding and creative assistance.</p></article>
+<article class="card r"><h3>Grok</h3><p>AI assistant for exploration and real-time insights.</p></article>
 <article class="card r"><h3>ChatGPT</h3><p>AI assistant for ideas, research and problem-solving.</p></article>
 <article class="card r"><h3>DeepSeek</h3><p>Exploring advanced AI reasoning and coding.</p></article>
 </div></div></section>
@@ -407,6 +428,18 @@ function set(m,save){r.setAttribute('data-theme',m);b.forEach(function(x){x.setA
 var s='dark';try{s=localStorage.getItem('rynzo-theme')||'dark'}catch(e){}
 set(s==='light'?'light':'dark',false);
 b.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.m,true)})});
+})();
+</script>
+<script>
+(function(){
+var el=document.getElementById('nowTxt'),w=['AI agents','Automation workflows','Digital spaces','Creative experiments','What’s next'],i=0,c=0,del=false;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=w[0]}else{
+function t(){var x=w[i];c+=del?-1:1;el.textContent=x.slice(0,c);var d=del?35:75;
+if(!del&&c===x.length){del=true;d=1600}else if(del&&c===0){del=false;i=(i+1)%w.length;d=350}
+setTimeout(t,d)}t()}
+var b=document.querySelector('.prog'),r=document.documentElement,tk=false;
+function u(){var h=r.scrollHeight-innerHeight;b.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';document.querySelector('header').classList.toggle('sc',scrollY>24);tk=false}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(u)}},{passive:true});u();
 })();
 </script>
 </body>
