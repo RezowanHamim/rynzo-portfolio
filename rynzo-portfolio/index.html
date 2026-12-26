@@ -215,41 +215,9 @@ header.sc .nav{background:rgba(8,12,24,.84);border-color:rgba(47,123,255,.3);box
 .badge:hover{border-color:rgba(47,123,255,.65);background:rgba(47,123,255,.16)}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:pingb 2s infinite}
 @keyframes pingb{0%{box-shadow:0 0 0 0 rgba(47,123,255,.6)}70%,100%{box-shadow:0 0 0 8px rgba(47,123,255,0)}}
-.feat{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;padding:44px;border:1px solid rgba(47,123,255,.28);border-radius:28px;background:linear-gradient(135deg,rgba(47,123,255,.12),rgba(255,255,255,.02) 60%);box-shadow:0 40px 90px -50px rgba(47,123,255,.6);transition:border-color .4s,box-shadow .4s}
-.feat:hover{border-color:rgba(47,123,255,.55);box-shadow:0 40px 100px -40px rgba(47,123,255,.7)}
-.feat-tag{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;font:500 .8rem var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
-.feat-tag i{width:6px;height:6px;border-radius:50%;background:var(--blue)}
-.feat h3{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:700;letter-spacing:-.045em;line-height:1}
-.feat-sub{margin-top:10px;font:500 1.1rem var(--d);color:var(--grey)}
-.feat-desc{margin-top:22px;max-width:46ch;color:#aeb6c2}
-.tech{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.tech span{padding:5px 13px;border:1px solid var(--line);border-radius:999px;font-size:.8rem;color:var(--grey)}
-.feat-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:32px}
-.soon{font-size:.85rem;color:var(--grey)}
-.demo[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
-.demo[aria-disabled="true"]:hover{transform:none}
-.mock{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:rgba(5,8,16,.85);box-shadow:0 24px 60px -30px rgba(0,0,0,.7);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.feat:hover .mock{transform:translateY(-4px)}
-.mock-h{display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);font:500 .85rem var(--d);color:var(--text)}
-.mock-h span{color:var(--grey);font:400 .75rem var(--b)}
-.mock-b{display:grid;gap:12px;padding:20px 18px}
-.mock-b p{max-width:84%;padding:11px 14px;border-radius:14px;font-size:.86rem;line-height:1.5}
-.mock-b .u{justify-self:end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
-.mock-b .a{background:rgba(255,255,255,.06);color:#cfd6e0;border-bottom-left-radius:4px}
-.mock-i{margin:0 18px 18px;padding:11px 16px;border:1px solid var(--line);border-radius:999px;font-size:.82rem;color:var(--grey)}
-.caps{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.cap{grid-column:span 2}
-.cap:nth-child(n+4){grid-column:span 3}
-[data-theme="light"] .feat-desc{color:#4a5568}
-[data-theme="light"] .mock{background:rgba(255,255,255,.8)}
-[data-theme="light"] .mock-b .a{background:rgba(14,30,66,.06);color:#2a3446}
-@media (max-width:900px){.feat{grid-template-columns:1fr;gap:36px;padding:28px}
-.caps{grid-template-columns:1fr 1fr}
-.cap,.cap:nth-child(n+4){grid-column:auto}
-.cap:last-child{grid-column:1/-1}}
-@media (max-width:560px){.feat{padding:22px}
-.caps{grid-template-columns:1fr}
-.cap:last-child{grid-column:auto}}
+.caps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+
+@media (max-width:560px){.caps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -259,7 +227,7 @@ header.sc .nav{background:rgba(8,12,24,.84);border-color:rgba(47,123,255,.3);box
 <div class="wrap nav">
 <a class="logo" href="#home" aria-label="RYNZO home">RYNZO</a>
 <nav aria-label="Main"><ul>
-<li><a href="#home" class="on">Home</a></li><li><a href="#rynzo-ai">RYNZO AI</a></li><li><a href="#skills">Toolkits</a></li><li><a href="#contact">Contact</a></li>
+<li><a href="#home" class="on">Home</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#skills">Toolkits</a></li><li><a href="#contact">Contact</a></li>
 </ul></nav>
 </div>
 </header>
@@ -269,12 +237,11 @@ header.sc .nav{background:rgba(8,12,24,.84);border-color:rgba(47,123,255,.3);box
 <div class="mode" role="group" aria-label="Appearance"><button type="button" data-m="dark" aria-pressed="true">Dark</button><button type="button" data-m="light" aria-pressed="false">Light</button></div>
 <div class="grid">
 <div>
-<a class="badge" href="#rynzo-ai"><i></i>Currently Building RYNZO AI</a>
 <h1><span><i>Creating.</i></span><span><i>Exploring.</i></span><span><i><em>Becoming.</em></i></span></h1>
 <p class="intro">I’m Rezowan Hamim, known as RYNZO. An aspiring AI developer exploring artificial intelligence, emerging technologies and digital innovation. I build, experiment and turn ideas into intelligent digital experiences.</p>
 <p class="sub">Not limited to one discipline. Always curious, always creating.</p>
 <p class="now"><span>Currently exploring</span><b id="nowTxt">AI agents</b><i class="caret"></i></p>
-<div class="cta"><a class="btn pri" href="#rynzo-ai">Explore My Universe ↗</a><a class="btn" href="#identity">Get to Know Me</a></div>
+<div class="cta"><a class="btn pri" href="#capabilities">Explore My Universe ↗</a><a class="btn" href="#identity">Get to Know Me</a></div>
 </div>
 <div class="vis">
 <div class="logo-hero" role="img" aria-label="RYNZO brand logo"></div>
@@ -284,30 +251,10 @@ header.sc .nav{background:rgba(8,12,24,.84);border-color:rgba(47,123,255,.3);box
 <span class="mark" aria-hidden="true">RYNZO</span>
 </section>
 
-<section id="rynzo-ai"><div class="wrap">
-<h2 class="r">Featured <em>Project</em></h2>
-<div class="feat r">
-<div>
-<p class="feat-tag"><i></i>In development</p>
-<h3>RYNZO <em>AI</em></h3>
-<p class="feat-sub">Your Intelligent AI Companion</p>
-<p class="feat-desc">A personal AI assistant I’m building from the ground up: a premium dark chat experience with conversation history, markdown and code blocks, regenerate, and light and dark modes. It runs on the Anthropic API through a secure backend, so no keys ever reach the browser.</p>
-<div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Anthropic API</span><span>Vercel</span></div>
-<div class="feat-cta"><a class="btn pri demo" id="demoBtn" href="#rynzo-ai" data-demo="" aria-disabled="true">Live Demo</a><span class="soon" id="demoSoon">Link coming soon</span></div>
-</div>
-<div class="mock" aria-hidden="true">
-<div class="mock-h">RYNZO AI<span>Preview</span></div>
-<div class="mock-b"><p class="u">Explain how a neural network learns.</p><p class="a">It adjusts millions of small weights to reduce its mistakes, one example at a time. That process is called gradient descent.</p></div>
-<div class="mock-i">Message RYNZO AI…</div>
-</div>
-</div>
-</div></section>
-
 <section id="capabilities"><div class="wrap">
 <h2 class="r">AI <em>Capabilities</em></h2>
 <div class="caps">
 <article class="card cap r"><h3>AI Development</h3><p>Building intelligent apps and assistants on top of modern AI models.</p></article>
-<article class="card cap r"><h3>Python</h3><p>Scripting, automation and the foundations of AI work.</p></article>
 <article class="card cap r"><h3>Web Development</h3><p>Fast, responsive interfaces with HTML, CSS and JavaScript.</p></article>
 <article class="card cap r"><h3>Prompt Engineering</h3><p>Writing clear prompts that get reliable, useful results.</p></article>
 <article class="card cap r"><h3>AI Automation</h3><p>Connecting tools and workflows so repetitive work runs itself.</p></article>
@@ -402,8 +349,6 @@ setTimeout(t,d)}t()}
 var b=document.querySelector('.prog'),r=document.documentElement,tk=false;
 function u(){var h=r.scrollHeight-innerHeight;b.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';document.querySelector('header').classList.toggle('sc',scrollY>24);tk=false}
 addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(u)}},{passive:true});u();
-var db=document.getElementById('demoBtn'),sn=document.getElementById('demoSoon'),du=db.getAttribute('data-demo');
-if(du){db.href=du;db.target='_blank';db.rel='noopener';db.removeAttribute('aria-disabled');sn.hidden=true}else{db.addEventListener('click',function(e){e.preventDefault()})}
 })();
 </script>
 </body>
